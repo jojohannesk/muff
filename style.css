@@ -100,3 +100,5 @@ main.page{padding:16px 16px calc(110px + env(safe-area-inset-bottom))}
 .sw{appearance:none;-webkit-appearance:none;width:54px;height:32px;border-radius:16px;background:var(--line2);position:relative;margin:0;flex:none}.sw::after{content:"";position:absolute;width:26px;height:26px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.15s}.sw:checked{background:var(--green)}.sw:checked::after{left:25px}
 .shake{animation:shake .3s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf{display:none}}
+.kb .lfoot{padding-bottom:10px}.kb .say svg{width:64px}.kb .say{margin-bottom:12px}.kb .lbody h1{margin-bottom:10px;font-size:20px}
+#app:has(~.lesson){visibility:hidden}

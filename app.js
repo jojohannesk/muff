@@ -534,6 +534,10 @@ document.addEventListener('keydown', e => {
   else if (/^[1-4]$/.test(e.key) && e.target.tagName !== 'INPUT') $('#ex')?.querySelectorAll('.opts .opt')[e.key - 1]?.click();
 });
 
+/* iPhone: Lektion an den sichtbaren Bereich anpassen, damit die Tastatur den Knopf nicht verdeckt */
+function fit() { const v = window.visualViewport; if (!L || !v) return; const kb = innerHeight - v.height > 120; Object.assign(L.root.style, kb ? { top: v.offsetTop + 'px', height: v.height + 'px', bottom: 'auto' } : { top: '', height: '', bottom: '' }); L.root.classList.toggle('kb', kb); }
+window.visualViewport?.addEventListener('resize', fit); window.visualViewport?.addEventListener('scroll', fit);
+
 /* ---------- Start ---------- */
 function onboarding() {
   screens([
@@ -545,7 +549,7 @@ function onboarding() {
 function installFirst() { // Homescreen-App und Safari haben auf dem iPhone getrennte Speicher
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), app = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
   if (!ios || app || S.intro) return false;
-  const f = el(`<div class="full"><div class="mid"><div>${muff('grumpy')}</div><h1>Zuerst auf den Homescreen</h1><p>Sonst vergisst dein iPhone irgendwann deinen Fortschritt.</p><div class="card" style="text-align:left"><p><b>1.</b> Tipp in Safari auf Teilen (das Quadrat mit dem Pfeil nach oben).</p><p><b>2.</b> Wähle „Zum Home-Bildschirm“.</p><p><b>3.</b> Öffne „Muff“ von dort und fang an.</p></div></div><button class="link">Trotzdem hier im Browser lernen</button></div>`);
+  const f = el(`<div class="full"><div class="mid"><div>${muff('grumpy')}</div><h1>Zuerst auf den Homescreen</h1><p>Sonst vergisst dein iPhone irgendwann deinen Fortschritt.</p><div class="card" style="text-align:left"><p><b>1.</b> Tipp in Safari unten auf ••• und dann auf „Teilen“. Bei älteren iPhones ist es direkt das Quadrat mit dem Pfeil.</p><p><b>2.</b> Wähle „Zum Home-Bildschirm“.</p><p><b>3.</b> Öffne „Muff“ von dort und fang an.</p></div></div><button class="link">Trotzdem hier im Browser lernen</button></div>`);
   f.lastElementChild.onclick = () => { f.remove(); onboarding(); }; document.body.append(f); return true;
 }
 (async () => {
